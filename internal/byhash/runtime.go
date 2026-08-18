@@ -112,7 +112,9 @@ func CopySHA(hex []byte, n int) []byte {
 	if n > len(hex) {
 		n = len(hex)
 	}
-	return hex[:n]
+	out := make([]byte, n)
+	copy(out, hex[:n])
+	return out
 }
 
 func DumpInRelease(path, body string) error {
